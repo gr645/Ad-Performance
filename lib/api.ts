@@ -1,13 +1,13 @@
+import data from '../data.json'
 import type { Ad } from './types'
 import { numeric } from './analytics/percentiles'
 
-export const API_BASE = 'https://mosaicfellowship.in/api/data/content/ads'
+export const API_BASE = '/data.json'
 export const PAGE_SIZE = 100
 
-async function fetchPage(page: number) {
-  const response = await fetch(`${API_BASE}?page=${page}&limit=${PAGE_SIZE}`)
-  if (!response.ok) throw new Error(`API request failed with ${response.status}`)
-  return response.json()
+async function fetchPage(_page: number) {
+  const payload = Array.isArray(data) ? { data } : data
+  return payload
 }
 
 export async function fetchAllAds(): Promise<unknown[]> {
